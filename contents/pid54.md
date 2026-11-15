@@ -227,3 +227,20 @@
 
 - エッジコンピューティング<br>
     利用者やデータ発生源の近くに処理機能を配置することで、通信遅延や中央システムへ送るデータ量を減らす手法。
+
+
+## まとめ
+- システム構成では性能、信頼性、拡張性のバランスを考える。
+- RAID 0はデータを分散して高速化し、RAID 1はミラーリングによって冗長化する。
+- デュアルシステムは複数系統を同時稼働させ、デュプレックスシステムは待機系へ切り替える。
+- NASは主にファイル単位、SANは主にブロック単位でストレージを提供する。
+- 冗長化は継続稼働、バックアップは障害や誤操作からの復旧を目的とする。
+
+- 冗長化してもどちらの結果が正しいかの判定や誤操作からの復旧が自動的に解決するわけではない。故障条件と復旧の目的を分けて設計する。
+
+### 参考文献
+- 瀬戸 美月（\\(2020\\)）『徹底攻略 応用情報技術者教科書』株式会社インプレス
+- [Microsoft Learn - Windows ServerとWindowsでの仮想化のHyper-V（日本語・ハイパーバイザーの公式解説）](https://learn.microsoft.com/ja-jp/windows-server/virtualization/hyper-v/overview)
+- [Storage Networking Industry Association - Data Protection Best Practices（英語・データ保護の業界技術資料）](https://www.snia.org/sites/default/files/DPCO/Data%20Protection%20BP%20White%20Paper%20Final%20v1_0.pdf)
+- [IBM - Storage Scale with thin-provisioned devices（英語・シンプロビジョニングの公式解説）](https://www.ibm.com/docs/en/storage-scale/5.2.3?topic=devices-storage-scale-thin-provisioned)
+- [NIST - Application Container Security Guide（SP 800-190）（英語・コンテナセキュリティの公的指針）](https://csrc.nist.gov/pubs/sp/800/190/final)
