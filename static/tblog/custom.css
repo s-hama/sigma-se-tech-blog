@@ -448,7 +448,7 @@ body {
 
 .home-recommendations {
     margin-bottom: 0;
-    padding-left: 2.25rem;
+    padding-left: 1rem;
 }
 
 .home-recommendation-name,
@@ -459,7 +459,7 @@ body {
 
 .home-latest-posts {
     margin-bottom: .5rem;
-    padding-left: 2.25rem;
+    padding-left: 1rem;
 }
 
 .home-latest-posts li {
@@ -467,7 +467,7 @@ body {
 }
 
 .home-list-link {
-    padding-left: 2.25rem;
+    padding-left: 1rem;
 }
 
 .home-server-series {
@@ -569,7 +569,7 @@ body {
 .recommended-series-group ul,
 .sitemap ul {
     margin-bottom: 0;
-    padding-left: 2.25rem;
+    padding-left: 1rem;
 }
 
 .recommended-series-group li,
@@ -616,7 +616,18 @@ body {
 .home-guide .article-link-list,
 .sitemap .article-link-list {
     padding-left: 0;
-    margin-left: 2.25rem;
+    margin-left: 1rem;
+}
+
+/* Server labels and their panels share the description's left edge. */
+.home-server-name {
+    font-size: .92rem;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+.home-server-series .article-link-list {
+    margin-left: 0;
 }
 
 .home-guide .article-link-list > li,
@@ -670,7 +681,6 @@ body {
 }
 
 .home-recommendation-name,
-.home-server-name,
 .sitemap-subcategory-name {
     font-size: 1.125rem;
     font-weight: 400;
