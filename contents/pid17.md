@@ -76,7 +76,7 @@ Python - ニューラルネットワーク：3/14 活性化関数の役割と実
 
     ※ \\(（C）\\) のイメージ
     <div style="text-align: center;">
-    　<img src="/static/tblog/img/pid17_1.svg" alt="pid17_1" style="width: 80%; height: auto; margin-top: -1.25rem;" />
+    　<img src="/static/tblog/img/pid17_1.svg" alt="pid17_1" style="width: 100%; max-width: 590px; height: auto; margin-top: -1.25rem;" />
     </div>
 
     図の丸は処理単位となる**ニューロン**（またはノード）を表し、\\(a\\)、\\(h(a)\\)、\\(y\\) はその途中の値や関数を表す。
