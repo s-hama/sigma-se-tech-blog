@@ -130,7 +130,7 @@
 
         - 状態遷移図で表現<br>
             <div style="text-align: left;">
-            　<img src="/static/tblog/img/pid46_1.svg" alt="pid46_1" style="width: 100%; height: auto; margin-left: -2rem; margin-top: -1.25rem; max-width: 550px;" />
+            　<img src="/static/tblog/img/pid46_1.svg" alt="pid46_1" style="width: 100%; height: auto; margin-left: -2rem; margin-top: -1.25rem; max-width: 640px;" />
             </div>
 
 - 同じ遷移表から入力列の受理を判定する<br>
