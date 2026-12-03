@@ -225,3 +225,19 @@
     | Aかつ(BまたはC) | \\(0.9\{1-(1-0.9)^2\}=0.891\\) |
 
     後者ではAが止まると、BとCが動いていても使えない。式を先に選ぶより「どの組合せなら必要な機能を提供できるか」を整理すると、直列と並列の取り違えを防げる。
+
+## まとめ
+- レスポンスタイムは要求から定義した応答点まで、ターンアラウンドタイムは処理完了までの時間を表し、スループットは単位時間当たりの処理量を表す。
+- キャパシティプランニングでは将来の負荷や利用量を見積もり、必要な性能と容量を満たすシステム構成を計画する。
+- 信頼性は故障しにくさ、可用性は利用可能な状態を保つ度合いで、RASISはこれらの評価観点を整理したもの。
+- MTBFは故障までの平均時間、MTTRは修理にかかる平均時間で、稼働率の計算に使われる。
+- 直列構成は全要素の稼働が必要で、並列構成は少なくとも一系統が稼働すればよいため、稼働率の求め方が異なる。
+
+- MTTRの短縮でも稼働率は改善できる。直列・並列の式では独立性の前提を確認し、共通の電源や通信経路を計算から落とさない。
+
+### 参考文献
+- 瀬戸 美月 (\\(2020\\)) 『徹底攻略 応用情報技術者教科書』株式会社インプレス
+- [IBM - MTTRとMTBFの違いとは（日本語・信頼性指標の公式解説）](https://www.ibm.com/jp-ja/think/topics/mttr-vs-mtbf)
+- [NASA - Formulas：Inherent Availability and Reliability（英語・稼働率と信頼性の公的計算資料）](https://www.nasa.gov/wp-content/uploads/2023/11/170508-formulas-inherent-availability-and-reliability-with-constant-failure-and-repair-rates.pdf)
+- [Standard Performance Evaluation Corporation - SPEC CPU Benchmarks（英語・CPUベンチマークの公式資料）](https://www.spec.org/cpu/)
+- [Transaction Processing Performance Council - TPC-C（英語・トランザクション性能評価の公式仕様）](https://www.tpc.org/tpcc/default5.asp)
