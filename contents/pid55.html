@@ -131,4 +131,59 @@
     <li>Security（安全性／機密性）<br>
       情報漏えいや不正侵入などを防ぎ、システムや情報を保護する度合いを表す。</li>
   </ul>
+  <h2 id="信頼性の指標">信頼性の指標</h2>
+  <p>代表的な信頼性指標：</p>
+  <ul>
+    <li>
+      <p>MTBF（Mean Time Between Failure：平均故障間隔）<br>
+        故障復旧後から次の故障までにかかる平均時間。</p>
+    </li>
+    <li>
+      <p>MTTR（Mean Time To Repair：平均復旧時間）<br>
+        故障したシステムの復旧にかかる平均時間。</p>
+    </li>
+    <li>
+      <p>稼働率<br>
+        ある特定の時間にシステムが稼働している確率。<br></p>
+      <div
+        style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -0.75em; overflow-x: auto; white-space: nowrap;">
+        \[
+        \text{稼働率} = \frac{MTBF}{MTBF + MTTR}
+        \]
+      </div>
+    </li>
+    <li>
+      <p>不稼働率<br>
+        ある時点でシステムが稼働していない確率。</p>
+      <div
+        style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -0.75em; overflow-x: auto; white-space: nowrap;">
+        \[
+        \text{不稼働率} = 1 - \text{稼働率}
+        \]
+      </div>
+    </li>
+    <li>
+      <p>故障率<br>
+        正常に稼働している機器が単位時間内に故障する割合を表す。<br>
+        故障率が時間によらず一定で、故障時間が指数分布に従うと仮定した場合は、次の関係を用いることができる。</p>
+      <div
+        style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -0.75em; overflow-x: auto; white-space: nowrap;">
+        \[
+        \text{故障率} = \frac{1}{MTBF}
+        \]
+      </div>
+    </li>
+  </ul>
+  <ul>
+    <li>
+      <p>
+        故障しにくくする以外にも稼働率を上げる方法がある
+        <br/>
+        平均故障間隔MTBFが99時間、平均修復時間MTTRが1時間なら、稼働率は \(99/(99+1)=0.99\)、99%になる。
+      </p>
+      <p>
+        故障の頻度を変えず、交換手順の整備などでMTTRを0.1時間に短縮できれば、\(99/(99+0.1)\fallingdotseq0.99899\)、約99.899%になる。この改善では装置が故障する間隔は変わっていない。故障を減らす活動と故障から速く戻す活動の両方が稼働率に寄与する。
+      </p>
+    </li>
+  </ul>
 </div>
