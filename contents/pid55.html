@@ -186,4 +186,147 @@
       </p>
     </li>
   </ul>
+
+  <h2 id="信頼性の計算">信頼性の計算</h2>
+  <p>信頼性と稼働率の基本的な計算方法。</p>
+  <ul>
+    <li>
+      <p>並列システム<br>
+        機器を並列にしたシステムを指し、少なくとも一つ稼働していれば不稼働（故障状態）とならないため、<strong>稼働率は高く</strong>なる。<br>
+        以下では各機器の故障が互いに独立しているものと仮定する。</p>
+      <p>二つの機器を並列にしたシステムがあったとき、稼働率をそれぞれ \(a\)、\(b\) とする。</p>
+      <p>このときの不稼働率はそれぞれ \(1 - a\) と \(1 - b\) となり、稼働率は以下の計算で求められる。</p>
+      <div
+        style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -0.75em; overflow-x: auto; white-space: nowrap;">
+        \[
+        \text{稼働率} = 1 - (1 - a)(1 - b)
+        \]
+      </div>
+    </li>
+    <li>
+      <p>直列システム<br>
+        機器を直列にしたシステムを指し、一つでも不稼働（故障状態）であれば稼働しないため、<strong>稼働率は低く</strong>なる。</p>
+      <p>以下では各機器の故障が互いに独立しているものと仮定する。</p>
+      <p>それぞれの機器の稼働率を \(a\)、\(b\) としたとき、稼働率は以下の計算で求められる。</p>
+      <div
+        style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -0.75em; overflow-x: auto; white-space: nowrap;">
+        \[
+        \text{稼働率} = a \times b
+        \]
+      </div>
+    </li>
+    <li>
+      <p>並列と直列を組み合わせたシステム<br>
+        次の \(2\) 種類に分類される。</p>
+      <ul>
+        <li>(＊1) 直列システム \(A\)、\(B\) と直列システム \(C\) が並列。</li>
+        <li>(＊2) 直列システム \(A\) と並列システム \(B\)、\(C\) が直列。</li>
+      </ul>
+      <p>このときそれぞれの稼働率を \(a\)、\(b\)、\(c\) とすると (＊1)、(＊2) の稼働率は次で求められる。</p>
+      <ul>
+        <li>
+          <p>(＊1) の稼働率</p>
+          <div
+            style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -0.75em; overflow-x: auto; white-space: nowrap;">
+            \[
+            1 - (1 - ab)(1 - c)
+            \]
+          </div>
+        </li>
+        <li>
+          <p>(＊2) の稼働率</p>
+          <div
+            style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -0.75em; overflow-x: auto; white-space: nowrap;">
+            \[
+            a\{1 - (1 - b)(1 - c)\}
+            \]
+          </div>
+        </li>
+        <li>
+          <p>例：上記 (＊1)、(＊2) の稼働率が \(0\) より大きく\(1\) 未満である場合、どちらの稼働率が高くなるか？<br>
+            → (＊1) - (＊2)の差を求める。</p>
+          <div
+            style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -0.75em; overflow-x: auto; white-space: nowrap;">
+            \[
+            = 1 - (1 - ab)(1 - c) - a\{1 - (1 - b)(1 - c)\}
+            \]
+          </div>
+          <div
+            style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -1.5em; overflow-x: auto; white-space: nowrap;">
+            \[
+            = c - ac
+            \]
+          </div>
+          <div
+            style="display: flex; margin-left: 1rem; font-size: 1.1em; margin-top: -1.5em; overflow-x: auto; white-space: nowrap;">
+            \[
+            = c(1 - a)
+            \]
+          </div>
+          <p>ここで\(a\)、\(c\) の稼働率は \(0\) より大きく\(1\) 未満であることが前提。</p>
+          <p>よって、\(1 - a &gt; 0\)、\(c &gt; 0\) となり、差はプラスであるため、(＊2)より(＊1) の稼働率が高くなる。</p>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <ul>
+    <li>
+      <p>
+        独立した故障という前提を外すと、計算結果が変わる
+        <br/>
+        各装置の稼働率を0.99とし、故障が独立しているなら、2台とも必要な直列構成は \(0.99^2=0.9801\)、どちらか一台で動ける並列構成は \(1-(1-0.99)^2=0.9999\) になる。
+      </p>
+      <p>
+        ただし、2台が共通の電源に依存し、その電源の稼働率も0.99なら、電源故障で両方が使えなくなる。電源と装置の故障が独立で、切替えも確実にできると単純化すると、全体は \(0.99\times0.9999=0.989901\) である。並列部分の99.99%だけをシステム全体の稼働率として扱うことはできない。
+      </p>
+      <p>
+        冗長化の評価では装置の台数だけでなく、電源・通信経路・設置場所など共通する依存先を確認する必要がある。
+      </p>
+    </li>
+  </ul>
+
+  <ul>
+    <li>
+      <p>
+        同じ3台でも必要な条件の組合せで稼働率が変わる
+        <br/>
+        A、B、Cの稼働率をすべて0.9とし、独立に故障するとする。「AとBが両方動く、またはCが動く」構成と「Aが動き、さらにBかCのどちらかが動く」構成を比べる。
+      </p>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>
+                動作する条件
+              </th>
+              <th>
+                稼働率
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                (AかつB) またはC
+              </td>
+              <td>
+                \(1-(1-0.9^2)(1-0.9)=0.981\)
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Aかつ(BまたはC)
+              </td>
+              <td>
+                \(0.9\{1-(1-0.9)^2\}=0.891\)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        後者ではAが止まると、BとCが動いていても使えない。式を先に選ぶより「どの組合せなら必要な機能を提供できるか」を整理すると、直列と並列の取り違えを防げる。
+      </p>
+    </li>
+  </ul>
 </div>
