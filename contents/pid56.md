@@ -203,3 +203,21 @@ PC起動直後にOSが自動起動し、必要なプログラムを起動する�
 - 分散処理技術<br>
   大規模データを複数のサーバ上に分散し処理する技術のこと。<br>
   この分散処理を実現するために**ソフトウェアフレームワーク**があり、その代表的なものにオープンソースの**Apache Hadoop**がある。
+
+
+## まとめ
+- OSはCPU、メモリ、入出力、ファイルなどの資源を管理。
+- ジョブは利用者から見た仕事の単位、タスクはOSが管理する実行単位。プロセスは資源を持つ単位、スレッドはプロセス内の実行単位。
+- タスク管理では実行可能、実行中、待ちなどの状態遷移を扱い、スケジューリング方式によってCPUを割り当てる順序を決める。
+- ページングはページ単位でメモリを管理し、スワッピングは主記憶と補助記憶の間で処理内容を退避・復帰する。
+- RTOSは決められた時間内に応答することを重視する。
+- ミドルウェアはOSとアプリケーションの間で複数のアプリケーションが利用する共通機能を提供する。
+
+- 実行可能状態と待ち状態は再開の条件が異なる。スケジューリングは平均時間と公平性、ページ置換は投入順と最終参照時刻の違いに着目して比べる。
+
+### 参考文献
+- 瀬戸 美月（\\(2020\\)） 『徹底攻略 応用情報技術者教科書』株式会社インプレス
+- [Microsoft Learn - プロセスとスレッドの概要（日本語・プロセス管理の公式解説）](https://learn.microsoft.com/ja-jp/windows/win32/procthread/about-processes-and-threads)
+- [FreeRTOS - Task scheduling（英語・タスクスケジューリングの公式解説）](https://freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/04-Task-scheduling)
+- [IBM - VMM memory load control facility（英語・仮想記憶管理の公式解説）](https://www.ibm.com/docs/en/aix/7.2.0?topic=performance-vmm-memory-load-control-facility)
+- [IBM - Output spooling（英語・スプーリングの公式解説）](https://www.ibm.com/docs/en/i/7.5?topic=concepts-output-spooling)
